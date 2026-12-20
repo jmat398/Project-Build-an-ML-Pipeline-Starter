@@ -30,6 +30,24 @@ was assigned the prod alias in Weights & Biases.
 
 ---
 
+## Pipeline Release History
+
+### Version 1.0.0
+
+The initial pipeline successfully trained and evaluated a Random
+Forest model using sample1.csv.
+
+When executed using sample2.csv, five data validation tests passed
+and test_proper_boundaries failed because one record was outside
+the accepted NYC geographical boundaries. The pipeline stopped
+before training, demonstrating that the validation checks worked.
+
+### Version 1.0.1
+
+Added geographical filtering to basic_cleaning/run.py to remove
+records outside the accepted latitude and longitude boundaries
+before data validation and model training.
+
 ## Original Starter Kit Instructions
 
 # Build an ML Pipeline for Short-Term Rental Prices in NYC
