@@ -15,7 +15,7 @@ This project implements a reproducible machine learning pipeline
 using MLflow, Hydra, Weights & Biases, and scikit-learn to predict
 nightly short-term rental prices in New York City.
 
-## Model Results
+## Initial Model Results (sample1.csv)
 
 The selected Random Forest model uses 100 trees, a maximum depth
 of 15, and a random seed of 42. Five configurations were evaluated.
@@ -26,7 +26,7 @@ of 15, and a random seed of 42. Five configurations were evaluated.
 | R-squared | 0.5519 | 0.5641 |
 
 All six data validation tests passed. The best-performing model
-was assigned the prod alias in Weights & Biases.
+was initially assigned the prod alias in Weights & Biases.
 
 ---
 
@@ -54,6 +54,32 @@ tests passed, and a new Random Forest model was trained and exported.
 
 The new model achieved a validation MAE of $32.42 and an R-squared
 score of 0.5799.
+
+## Reviewer Corrections and Updated Production Model
+
+The following corrections were made after the initial project review:
+
+- Moved the reference alias to clean_sample.csv:v2.
+- Promoted random_forest_export:v5 to prod.
+- Selected the lowest validation MAE model from run crimson-pond-19.
+- Added function docstrings, parameter types, and return type hints.
+- Corrected required argparse parameters.
+- Removed duplicate W&B initialization in basic cleaning.
+
+The promoted model was evaluated on the corresponding held-out
+test dataset in W&B run dulcet-flower-20.
+
+| Metric | Validation | Test |
+|---|---:|---:|
+| Mean Absolute Error | $32.42 | $33.63 |
+| R-squared | 0.5799 | 0.5735 |
+
+The validation and test results are comparable, with a test MAE
+approximately 3.8 percent higher than the validation MAE.
+
+Production model: random_forest_export:v5
+
+Reference dataset: clean_sample.csv:v2
 
 ## Original Starter Kit Instructions
 

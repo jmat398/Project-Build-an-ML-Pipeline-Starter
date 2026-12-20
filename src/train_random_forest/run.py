@@ -7,6 +7,7 @@ import logging
 import os
 import shutil
 import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 
 import mlflow
 import json
@@ -25,10 +26,15 @@ from sklearn.metrics import mean_absolute_error
 from sklearn.pipeline import Pipeline, make_pipeline
 
 
-def delta_date_feature(dates):
+def delta_date_feature(dates: np.ndarray) -> np.ndarray:
     """
-    Given a 2d array containing dates (in any format recognized by pd.to_datetime), it returns the delta in days
-    between each date and the most recent date in its column
+    Calculate differences between dates and the latest date in each column.
+
+    Args:
+        dates: Two-dimensional array of date values.
+
+    Returns:
+        Array of date differences in days.
     """
     date_sanitized = pd.DataFrame(dates).apply(pd.to_datetime)
     return date_sanitized.apply(lambda d: (d.max() -d).dt.days, axis=0).to_numpy()
@@ -38,7 +44,15 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")
 logger = logging.getLogger()
 
 
-def go(args):
+def go(args: argparse.Namespace) -> None:
+    """
+    Train, evaluate, and export a Random Forest inference pipeline.
+
+    Log validation MAE and R2 to W&B.
+
+    Args:
+        args: Parsed training, validation, configuration, and artifact parameters.
+    """
 
     run = wandb.init(job_type="train_random_forest")
     run.config.update(args)
@@ -131,7 +145,17 @@ def go(args):
     )
 
 
-def plot_feature_importance(pipe, feat_names):
+def plot_feature_importance(pipe: Pipeline, feat_names: list[str]) -> Figure:
+    """
+    Create a feature importance chart.
+
+    Args:
+        pipe: Fitted scikit-learn inference pipeline.
+        feat_names: Names of processed features.
+
+    Returns:
+        Matplotlib figure showing feature importance.
+    """
     # We collect the feature importance for all non-nlp features first
     feat_imp = pipe["random_forest"].feature_importances_[: len(feat_names)-1]
     # For the NLP feature we sum across all the TF-IDF dimensions into a global
@@ -147,7 +171,17 @@ def plot_feature_importance(pipe, feat_names):
     return fig_feat_imp
 
 
-def get_inference_pipeline(rf_config, max_tfidf_features):
+def get_inference_pipeline(rf_config: dict, max_tfidf_features: int) -> tuple[Pipeline, list[str]]:
+    """
+    Build the preprocessing and Random Forest inference pipeline.
+
+    Args:
+        rf_config: Random Forest configuration dictionary.
+        max_tfidf_features: Maximum number of text features.
+
+    Returns:
+        Inference pipeline and processed feature names.
+    """
     # Let's handle the categorical features first
     # Ordinal categorical are categorical values for which the order is meaningful, for example
     # for room type: 'Entire home/apt' > 'Private room' > 'Shared room'
@@ -243,13 +277,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--trainval_artifact",
         type=str,
-        help="Artifact containing the training dataset. It will be split into train and validation"
+        help="Input artifact containing training and validation data",
+        required=True,
     )
 
     parser.add_argument(
         "--val_size",
         type=float,
-        help="Size of the validation split. Fraction of the dataset, or number of items",
+        help="Fraction of data reserved for validation",
+        required=True,
     )
 
     parser.add_argument(
@@ -270,9 +306,9 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--rf_config",
-        help="Random forest configuration. A JSON dict that will be passed to the "
-        "scikit-learn constructor for RandomForestRegressor.",
-        default="{}",
+        type=str,
+        help="Path to the Random Forest JSON configuration file",
+        required=True,
     )
 
     parser.add_argument(
