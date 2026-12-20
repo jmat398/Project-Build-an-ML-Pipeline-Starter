@@ -48,6 +48,13 @@ Added geographical filtering to basic_cleaning/run.py to remove
 records outside the accepted latitude and longitude boundaries
 before data validation and model training.
 
+The updated release was successfully executed using sample2.csv.
+One invalid geographical record was removed, all six validation
+tests passed, and a new Random Forest model was trained and exported.
+
+The new model achieved a validation MAE of $32.42 and an R-squared
+score of 0.5799.
+
 ## Original Starter Kit Instructions
 
 # Build an ML Pipeline for Short-Term Rental Prices in NYC
