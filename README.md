@@ -1,3 +1,37 @@
+# NYC Short-Term Rental Price Prediction
+
+**Author:** Jason Mathews
+
+**Course:** D501 Machine Learning DevOps, WGU
+
+## Project Links
+
+- GitHub: https://github.com/jmat398/Project-Build-an-ML-Pipeline-Starter
+- Weights & Biases: https://wandb.ai/jmat398-western-governors-university/nyc_airbnb
+
+## Project Summary
+
+This project implements a reproducible machine learning pipeline
+using MLflow, Hydra, Weights & Biases, and scikit-learn to predict
+nightly short-term rental prices in New York City.
+
+## Model Results
+
+The selected Random Forest model uses 100 trees, a maximum depth
+of 15, and a random seed of 42. Five configurations were evaluated.
+
+| Metric | Validation | Test |
+|---|---:|---:|
+| Mean Absolute Error | $34.13 | $33.85 |
+| R-squared | 0.5519 | 0.5641 |
+
+All six data validation tests passed. The best-performing model
+was assigned the prod alias in Weights & Biases.
+
+---
+
+## Original Starter Kit Instructions
+
 # Build an ML Pipeline for Short-Term Rental Prices in NYC
 You are working for a property management company renting rooms and properties for short periods of 
 time on various rental platforms. You need to estimate the typical price for a given property based 
